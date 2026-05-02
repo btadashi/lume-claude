@@ -1,0 +1,18 @@
+lume:
+  docs:
+    path: ${LUME_DOCS_PATH_TEST:./src/test/resources/docs}
+    assets-path: ${LUME_ASSETS_PATH_TEST:./src/test/resources/assets}
+  ai:
+    chunk-size: 256
+    chunk-overlap: 32
+    max-results: 3
+    system-prompt: "You are a test assistant."
+
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: test-key
+      model-name: gpt-4o-mini
+    embedding-model:
+      api-key: test-key
+      model-name: text-embedding-3-small

@@ -1,0 +1,4 @@
+[tools]
+node = "24"
+maven = "3.9.8"
+java = "25"

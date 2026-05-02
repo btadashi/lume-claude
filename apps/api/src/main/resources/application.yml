@@ -1,0 +1,17 @@
+lume:
+  docs:
+    path: ${LUME_DOCS_PATH:./content/docs}
+  ai:
+    chunk-size: 512
+    chunk-overlap: 64
+    max-results: 5
+    system-prompt: "You are a helpful documentation assistant."
+
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: ${OPENAI_API_KEY:dummy}
+      model-name: gpt-4o-mini
+    embedding-model:
+      api-key: ${OPENAI_API_KEY:dummy}
+      model-name: text-embedding-3-small
