@@ -10,6 +10,7 @@ import dev.langchain4j.model.output.Response;
 import dev.langchain4j.store.embedding.EmbeddingStore;
 import dev.langchain4j.store.embedding.inmemory.InMemoryEmbeddingStore;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -25,6 +26,7 @@ public class LumeConfig {
 
     @Bean
     @ConditionalOnMissingBean
+    @ConditionalOnProperty(name = "langchain4j.open-ai.embedding-model.api-key", havingValue = "dummy", matchIfMissing = true)
     public EmbeddingModel embeddingModel() {
         return segments -> {
             List<Embedding> embeddings = segments.stream()
@@ -36,6 +38,7 @@ public class LumeConfig {
 
     @Bean
     @ConditionalOnMissingBean
+    @ConditionalOnProperty(name = "langchain4j.open-ai.chat-model.api-key", havingValue = "dummy", matchIfMissing = true)
     public ChatLanguageModel chatLanguageModel() {
         return messages -> Response.from(AiMessage.from("OpenAI API key not configured."));
     }
